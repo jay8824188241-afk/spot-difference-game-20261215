@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="lantern-badge" aria-hidden="true"><span></span></div>
+      <div>
+        <h1>Twin Lanterns</h1>
+        <p id="level-name">Level 1 · Lantern Harbor at Dusk</p>
+      </div>
+    </div>
+    <div class="stat counter-stat">
+      <span class="stat-label">Differences left</span>
+      <strong id="left-count">7</strong>
+      <div id="progress-dots" aria-label="Found progress"></div>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Time</span>
+      <strong id="clock">2:00</strong>
+      <div class="time-track"><div id="time-fill"></div></div>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Score</span>
+      <strong id="score">0</strong>
+      <span id="streak" class="streak">Find one to start a streak</span>
+    </div>
+    <div class="controls">
+      <button id="hint-btn" type="button">Hint <kbd>H</kbd> <span id="hints-left">×3</span></button>
+      <button id="pause-btn" type="button">Pause <kbd>P</kbd></button>
+      <button id="restart-btn" type="button">Restart <kbd>R</kbd></button>
+      <button id="sound-btn" type="button">Sound <kbd>M</kbd></button>
+    </div>
+  </header>
+
+  <section id="stage" aria-label="Two nearly identical pictures. Click a difference on either picture.">
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag">PICTURE A</span><span class="panel-note">click either side</span></figcaption>
+      <canvas id="panel-a" width="600" height="450"></canvas>
+    </figure>
+    <div id="versus" aria-hidden="true">≠</div>
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag alt">PICTURE B</span><span class="panel-note">same spot, one change</span></figcaption>
+      <canvas id="panel-b" width="600" height="450"></canvas>
+    </figure>
+    <div id="overlay" hidden>
+      <div class="card">
+        <p id="overlay-kicker">A spot-the-difference hunt</p>
+        <h2 id="overlay-title">Twin Lanterns</h2>
+        <p id="overlay-body"></p>
+        <div id="overlay-stars" aria-hidden="true"></div>
+        <button id="overlay-btn" type="button">Start hunting</button>
+        <p class="keys">Mouse: click a difference &nbsp;·&nbsp; Arrows / WASD: move the ring &nbsp;·&nbsp; Tab: switch picture &nbsp;·&nbsp; Enter: mark &nbsp;·&nbsp; H: hint</p>
+      </div>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </section>
+
+  <footer id="foot">
+    <span id="message">Study both pictures. Every change is fair, visible, and hiding in plain sight.</span>
+    <span class="foot-right">Wrong click −25 pts &amp; −3s · Hint −50 pts · Fast finds build your streak</span>
+  </footer>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
